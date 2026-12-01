@@ -1,0 +1,48 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.1.3'
+	id 'io.spring.dependency-management' version '1.1.7'
+	// Doma の注釈処理が src/main/resources の SQL ファイルを読めるようにする
+	id 'org.domaframework.doma.compile' version '4.0.4'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+ext {
+	domaVersion = '3.15.0'
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation 'org.seasar.doma.boot:doma-spring-boot-starter:3.0.0'
+	implementation "org.seasar.doma:doma-core:${domaVersion}"
+	annotationProcessor "org.seasar.doma:doma-processor:${domaVersion}"
+	runtimeOnly 'com.h2database:h2'
+	runtimeOnly 'org.webjars:webjars-locator-lite'
+	runtimeOnly 'org.webjars.npm:chart.js:4.6.1'
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-jdbc-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-thymeleaf-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

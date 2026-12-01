@@ -1,0 +1,250 @@
+:root {
+	--color-accent: #127a68;
+	--color-text: #333333;
+	--color-muted: #666666;
+	--color-border: #dddddd;
+	--color-subtle: #f7f7f7;
+	--color-bg: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+/* display を指定した要素でも hidden 属性で消えるようにする */
+[hidden] {
+	display: none !important;
+}
+
+body {
+	margin: 0;
+	font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+	color: var(--color-text);
+	background: var(--color-bg);
+}
+
+/* 共通ヘッダー・フッター（サンプル） */
+.common-header {
+	background: #333333;
+	color: #ffffff;
+}
+
+.common-footer {
+	margin-top: 32px;
+	border-top: 1px solid var(--color-border);
+	color: var(--color-muted);
+	font-size: 0.85rem;
+}
+
+.common-header__inner,
+.common-footer__inner {
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: 12px 16px;
+}
+
+/* 画面本体 */
+.run-log {
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: 16px;
+}
+
+.card {
+	padding: 24px;
+	border: 1px solid var(--color-border);
+	background: var(--color-bg);
+}
+
+.card-title {
+	margin: 0 0 16px;
+	font-size: 1.2rem;
+	text-align: center;
+}
+
+/* タブ：選択中は塗りつぶし */
+.tabs {
+	display: flex;
+	border: 1px solid var(--color-border);
+}
+
+.tab {
+	flex: 1;
+	padding: 10px 4px;
+	border: none;
+	border-left: 1px solid var(--color-border);
+	background: var(--color-bg);
+	color: var(--color-muted);
+	font-size: 0.9rem;
+	cursor: pointer;
+}
+
+.tab:first-child {
+	border-left: none;
+}
+
+.tab[aria-selected="true"] {
+	background: var(--color-accent);
+	color: #ffffff;
+	font-weight: bold;
+}
+
+.panel {
+	padding-top: 16px;
+}
+
+/* 「月ごと」の年切替：＜ 2026年 ▾ ＞ */
+.year-switch {
+	display: flex;
+	gap: 24px;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 8px;
+}
+
+.year-switch__arrow {
+	padding: 0 8px;
+	border: none;
+	background: none;
+	color: var(--color-text);
+	font-size: 1.6rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.year-switch__arrow:disabled {
+	color: var(--color-border);
+	cursor: default;
+}
+
+.year-switch__select {
+	padding: 4px 8px;
+	border: none;
+	background: none;
+	color: var(--color-text);
+	font-size: 1rem;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+/* グラフ。「これまでの合計」「年ごと」は JS が最小幅を付けるので、狭い画面では横スクロールになる */
+.graph-unit {
+	margin: 0 0 4px;
+	color: var(--color-muted);
+	font-size: 0.8rem;
+}
+
+.graph-frame {
+	position: relative;
+}
+
+.graph-scroll {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+/* 横スクロールのときだけ JS が表示する、縦軸の重ね表示 */
+.graph-y-axis {
+	position: absolute;
+	top: 0;
+	left: 0;
+	pointer-events: none;
+}
+
+.graph-inner {
+	position: relative;
+	height: 320px;
+}
+
+.empty-message {
+	padding: 48px 0;
+	color: var(--color-muted);
+	text-align: center;
+}
+
+/* 選んだ項目の表示：左に見出し、右に距離といつまでの合計か */
+.selected-item {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 16px;
+	padding: 16px 20px;
+	background: var(--color-subtle);
+}
+
+.selected-item__label {
+	margin: 0;
+	font-size: 0.95rem;
+}
+
+.selected-item__value {
+	text-align: right;
+}
+
+.selected-item__amount {
+	margin: 0;
+	color: var(--color-accent);
+	white-space: nowrap;
+}
+
+.selected-item__number {
+	font-size: 1.8rem;
+	font-weight: bold;
+}
+
+.selected-item__unit {
+	margin-left: 2px;
+	font-size: 0.9rem;
+	font-weight: bold;
+}
+
+.selected-item__note {
+	margin: 2px 0 0;
+	color: var(--color-muted);
+	font-size: 0.8rem;
+}
+
+.selected-item__note:empty {
+	display: none;
+}
+
+/* 閉じるボタン */
+.close-area {
+	margin-top: 24px;
+	text-align: center;
+}
+
+.close-button {
+	padding: 10px 32px;
+	border: 1px solid var(--color-border);
+	border-radius: 24px;
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-size: 0.95rem;
+	cursor: pointer;
+}
+
+@media (max-width: 480px) {
+	.run-log {
+		padding: 12px 8px;
+	}
+
+	.card {
+		padding: 16px 12px;
+	}
+
+	.tab {
+		font-size: 0.75rem;
+	}
+
+	.selected-item {
+		padding: 12px;
+	}
+
+	.selected-item__number {
+		font-size: 1.5rem;
+	}
+}

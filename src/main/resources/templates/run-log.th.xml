@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	run-log.html の th:ref を付けた要素に、何を入れるかを決める。
+	HTML 側には th:ref だけを書き、th:attr などはここに書く。
+	値は、Controller が渡す runLogModel から取り、th:attr で data 属性に入れる。
+-->
+<thlogic>
+	<attr sel="header" th:replace="~{common/header}"/>
+	<attr sel="yearlyDistanceData" th:attr="data-yearly=${runLogModel.yearlyDistanceJson}"/>
+	<attr sel="monthlyDistanceData" th:attr="data-monthly=${runLogModel.monthlyDistanceJson}"/>
+	<attr sel="baseDate" th:attr="data-base-date=${runLogModel.baseDate}"/>
+	<attr sel="footer" th:replace="~{common/footer}"/>
+</thlogic>

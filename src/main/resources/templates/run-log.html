@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>走った距離の記録</title>
+<link rel="stylesheet" href="/css/run-log.css">
+</head>
+<body>
+
+<!-- 共通ヘッダー：th:ref を付けた要素自体が common/header に置き換わる -->
+<div th:ref="header">共通ヘッダー</div>
+
+<main class="run-log">
+	<!-- グラフのデータ：サーバーから渡すのはこの3要素だけ。値は run-log.th.xml の th:attr で data 属性（data-yearly、data-monthly、data-base-date）に入る -->
+	<div id="yearly-distance-data" th:ref="yearlyDistanceData" hidden></div>
+	<div id="monthly-distance-data" th:ref="monthlyDistanceData" hidden></div>
+	<div id="base-date" th:ref="baseDate" hidden></div>
+
+	<!-- ここから下はブラウザ側（run-log.js）で動かす。th:ref は付けない -->
+	<section class="card">
+		<h1 class="card-title">走った距離</h1>
+
+		<div class="tabs" role="tablist">
+			<button type="button" class="tab" role="tab" data-tab="total" aria-selected="true">これまでの合計</button>
+			<button type="button" class="tab" role="tab" data-tab="yearly" aria-selected="false">年ごと</button>
+			<button type="button" class="tab" role="tab" data-tab="monthly" aria-selected="false">月ごと</button>
+		</div>
+
+		<div class="panel" role="tabpanel">
+			<!-- 「月ごと」タブだけで表示する年の切替 -->
+			<div class="year-switch" hidden>
+				<button type="button" class="year-switch__arrow" data-step="-1" aria-label="前の年">&lsaquo;</button>
+				<select class="year-switch__select" aria-label="表示する年"></select>
+				<button type="button" class="year-switch__arrow" data-step="1" aria-label="次の年">&rsaquo;</button>
+			</div>
+
+			<div class="graph-area">
+				<p class="graph-unit">(km)</p>
+				<div class="graph-frame">
+					<div class="graph-scroll">
+						<div class="graph-inner">
+							<canvas id="distance-canvas" aria-label="走った距離のグラフ" role="img"></canvas>
+						</div>
+					</div>
+					<!-- 横スクロールのときに縦軸を左に残すための重ね表示 -->
+					<canvas class="graph-y-axis" aria-hidden="true" hidden></canvas>
+				</div>
+			</div>
+
+			<p class="empty-message" hidden>まだ記録がありません</p>
+
+			<div class="selected-item">
+				<p class="selected-item__label"></p>
+				<div class="selected-item__value">
+					<p class="selected-item__amount"><span class="selected-item__number"></span><span class="selected-item__unit"></span></p>
+					<p class="selected-item__note"></p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<div class="close-area">
+		<button type="button" class="close-button" onclick="window.self.close()">閉じる</button>
+	</div>
+</main>
+
+<!-- 共通フッター：th:ref を付けた要素自体が common/footer に置き換わる -->
+<div th:ref="footer">共通フッター</div>
+
+<script src="/webjars/chart.js/dist/chart.umd.min.js"></script>
+<script type="module" src="/js/run-log.js"></script>
+</body>
+</html>
