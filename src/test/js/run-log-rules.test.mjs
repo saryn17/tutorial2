@@ -57,6 +57,18 @@ test('「これまでの合計」「年ごと」の範囲は最初の年から�
 	assert.equal(series.at(-1).totalDistance, 30);
 });
 
+test('20年の中に記録がないユーザーにサーバーが作る行（20年の最初の年・距離0）から、合計は横ばい、年ごとは0になる', () => {
+	// 基準日 2026-03-15 → 20年は 2007〜2026 年。2005 年に走ったきりで合計 3520 のユーザー
+	const rows = [{ year: 2007, distance: 0, totalDistance: 3520 }];
+	const series = buildYearlySeries(rows, base);
+
+	assert.equal(series.length, 20);
+	assert.equal(series[0].year, 2007);
+	assert.equal(series.at(-1).year, 2026);
+	assert.ok(series.every((s) => s.totalDistance === 3520));
+	assert.ok(series.every((s) => s.distance === 0));
+});
+
 test('年ごとの行が範囲に1件もなければ空配列', () => {
 	assert.deepEqual(buildYearlySeries([], base), []);
 	assert.deepEqual(buildYearlySeries([{ year: 2030, distance: 1, totalDistance: 1 }], base), []);

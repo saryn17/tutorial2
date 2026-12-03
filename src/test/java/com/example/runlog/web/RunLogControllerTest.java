@@ -130,6 +130,19 @@ class RunLogControllerTest {
 	}
 
 	@Test
+	void 二十年の中に行がないユーザーには二十年の最初の年に距離0の行を1つ渡す() throws Exception {
+		when(loginUserProvider.currentUserId()).thenReturn("TEST000004");
+
+		String html = render(get("/run-log"));
+
+		// 基準日 2026-03-15 → 20 年は 2007〜2026 年。2006 年の行は渡さず、その合計で 2007 年の行を作る
+		assertThat(json(attr(html, "yearly-distance-data", "data-yearly"))).isEqualTo(json("""
+				[{"year":2007,"distance":0,"totalDistance":3520}]
+				"""));
+		assertThat(attr(html, "monthly-distance-data", "data-monthly")).isEqualTo("[]");
+	}
+
+	@Test
 	void th属性は出力に残らず共通ヘッダーとフッターに置き換わる() throws Exception {
 		when(loginUserProvider.currentUserId()).thenReturn("TEST000001");
 

@@ -8,6 +8,10 @@
  *   年ごと: [{ year, distance, totalDistance }]  年の昇順
  *   月ごと: [{ year, month, distance }]          年・月の昇順
  *   基準日: "yyyy-MM-dd"
+ *
+ * 年ごとは、サーバーが基準日の年を含めて 20 年分にそろえて渡す。
+ * - 20 年より古い行は届かない。totalDistance には 20 年より前の分も含まれる。
+ * - 20 年の中に行がないユーザーには、20 年の最初の年に distance 0 の行が1つだけ届く。
  */
 
 export const TAB_TOTAL = 'total';
